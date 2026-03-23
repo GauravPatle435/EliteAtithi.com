@@ -1,0 +1,119 @@
+<% layout("/layouts/boilerplate.ejs") %>
+ <body>
+  
+
+  <div class="filters-container">
+     <div id="filters">
+      <a href="/listings"  class="filter ">
+      <div><i class="fa-solid fa-globe"></i></div>
+      <p>All</p>
+      </a>
+      
+      <a href="/listings?category=Trending" class="filter <%= category === 'Trending' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </a>
+      <a href="/listings?category=Villa" class="filter <%= category === 'Villa' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Villa</p>
+      </a>
+      <a href="/listings?category=Boating" class="filter <%= category === 'Boating' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-sailboat"></i></div>
+        <p>Boating</p>
+      </a>
+      <a href="/listings?category=Mountains" class="filter <%= category === 'Mountains' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-mountain-sun"></i></div>
+        <p>Mountains</p>
+      </a>
+      <a href="/listings?category=Farms" class="filter <%= category === 'Farms' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-cow"></i></div>
+        <p>Farms</p>
+      </a>
+      <a href="/listings?category=Castle" class="filter <%= category === 'Castle' ? 'active' : '' %>">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castle</p>
+      </a>
+      <a href="/listings?category=Beach" class="filter <%= category === 'Beach' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beach</p>
+      </a>
+      <a href="/listings?category=Pools" class="filter <%= category === 'Pools' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Pools</p>
+      </a>
+      <a href="/listings?category=Arctic" class="filter <%= category === 'Arctic' ? 'active' : '' %>">
+        <div><i class="fa-regular fa-snowflake"></i></div>
+        <p>Arctic</p>
+      </a>
+      <a href="/listings?category=Camping" class="filter <%= category === 'Camping' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>Camping</p>
+      </a>
+     </div>
+    
+
+   <div class="filters-right">
+    <!-- <button class="filter-btn">
+      <i class="fa-solid fa-sliders"></i> Filters
+    </button> -->
+
+     <div class="tax-toggle">
+      <div class="form-check-reverse form-switch">
+        <input class="form-check-input" type="checkbox"  role="switch" id="taxToggle">
+        <label class="form-check-label" for="taxToggle">Display total with Taxes</label>
+      </div>
+      </div>
+  </div>
+    
+</div>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3">
+
+    <% for(let listing of allListings) { %>
+
+     
+        <div class=" card listingcard col" >
+          <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image">
+
+          <div class="card-body">
+            <h5 class="card-title"><%= listing.title %></h5>
+            <p class="card-price">
+  ₹<span class="price-value"><%= (listing.price || 0).toLocaleString("en-IN") %></span>/night 
+  <i class="taxinfo">&nbsp;&nbsp;( with 18% GST)</i>
+</p>
+          
+            <a href="/listings/<%= listing._id %>" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+    
+
+    <% } %>
+
+  </div>
+
+  <script>
+  const taxToggle = document.getElementById('taxToggle');
+  const taxInfoElements = document.querySelectorAll('.taxinfo');
+  const priceElements = document.querySelectorAll('.price-value');
+
+  // Store original price
+  priceElements.forEach(el => {
+    el.dataset.originalPrice = parseFloat(el.textContent.replace(/,/g, ""));
+  });
+
+  taxToggle.addEventListener('change', () => {
+    priceElements.forEach(el => {
+      const basePrice = parseFloat(el.dataset.originalPrice);
+
+      if (taxToggle.checked) {
+        el.textContent = (basePrice * 1.18).toLocaleString("en-IN");
+      } else {
+        el.textContent = basePrice.toLocaleString("en-IN");
+      }
+    });
+
+    taxInfoElements.forEach(el => {
+      el.style.display = taxToggle.checked ? 'inline' : 'none';
+    });
+  });
+</script>
+  </body>

@@ -1,0 +1,317 @@
+body{
+     font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-optical-sizing: auto !important;
+  font-weight: weight    !important;
+  font-style: normal !important;  
+  
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+/* ///////////////////////////// */
+.container{
+     flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 12px;
+}
+.listingcard {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 180px !important;
+  }
+
+  .card-body {
+    padding: 8px;
+  }
+}
+@media (max-width: 768px) {
+  .navbar .d-flex {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .navbar input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .row {
+    margin: 0;
+  }
+
+  .listingcard {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter p {
+    font-size: 10px;
+  }
+
+  .filter i {
+    font-size: 16px;
+  }
+}
+/* /////////////////////////////////// */
+.navbar{
+    height: 4rem;
+    background-color: rgb(140, 164, 164);
+}
+.collapse{
+   background-color: rgb(241, 245, 245);
+}
+
+.fa-sith{
+    color: rgb(36, 180, 158);
+    font-size: 2.6rem;
+}
+
+.nav-link{
+    color: rgb(7, 139, 119)  !important;
+    font-size: 1.2rem !important;
+}
+
+.f-info{
+   display: flex;
+   flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-top: 3px solid rgb(208, 209, 209);
+    background-color: rgb(220, 222, 222);
+    margin-top: auto;
+    
+
+}
+
+.social-m{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;}
+.f-links a{
+    color: rgb(7, 139, 119)  !important;
+    text-decoration:none;
+}
+.f-links{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.f-links a:hover{
+    color: rgb(36, 180, 158)  !important;
+    text-decoration:underline;
+}
+
+.listingcard{
+   
+    border: none !important;
+    margin-bottom: 2rem;
+
+}
+.card-img-top{
+ border-radius:1rem   !important;
+ width: 100% !important ;
+ object-fit: cover !important ;
+ height: 20rem !important ;
+}
+
+
+    /* =========================
+   FILTER BAR CONTAINER
+========================= */
+.filters-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px;
+  background-color: #fff;
+}
+
+/* =========================
+   LEFT SCROLLABLE FILTERS
+========================= */
+#filters {
+  display: flex;
+  overflow-x: auto;
+  gap: 25px;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================
+   FILTER ITEM
+========================= */
+.filter {
+  text-align: center;
+  cursor: pointer;
+  margin-top: 1rem;
+  opacity: 0.6;
+  min-width: 70px;
+  transition: all 0.3s ease;
+  
+}
+#filters a {
+  text-decoration: none;   /* remove underline */
+  color: inherit;          /* remove blue color */
+}
+.filter i {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.filter p {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Hover + Active */
+.filter:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.filter.active {
+  opacity: 1;
+  border-bottom: 2px solid black;
+}
+
+/* =========================
+   RIGHT SIDE (BUTTON + TOGGLE)
+========================= */
+.filters-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+
+/* =========================
+   TAX TOGGLE
+========================= */
+.tax-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /*  important */
+  gap: 12px;
+  border: 1px solid #ccc;
+  padding: 8px 14px;
+  border-radius: 25px;
+  background: white;
+  min-width: 260px; /* prevents squeezing */
+}
+
+/* Prevent text breaking */
+.tax-toggle label {
+  white-space: nowrap;
+  flex: 1;
+}
+.tax-toggle:hover {
+  border-color: black;
+}
+
+/* Toggle size */
+#taxToggle {
+  flex-shrink: 0; /* prevent shrinking */
+  width: 40px;
+  height: 20px;
+  cursor: pointer;
+  margin-left:1rem;
+}
+/* =========================
+   LISTING CARDS
+========================= */
+.listingcard {
+  margin-bottom: 20px;
+  border: none;
+}
+
+.card-img-top {
+  border-radius: 10px;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 10px;
+}
+
+.card-price {
+  font-weight: 500;
+}
+
+/* Hide GST by default */
+.taxinfo {
+  display: none;
+  font-size: 13px;
+  color: #555;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .filters-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .filters-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tax-toggle {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+select.form-control {
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.filter.active {
+  opacity: 1;
+  border-bottom: 2px solid black;
+}
+
+@media (max-width: 768px) {
+  #filters {
+    display: grid;                       /*  change from flex → grid */
+    grid-template-columns: repeat(6, 1fr);  /* 6 icons per row */
+    gap: 12px;
+    overflow-x: hidden;                  /* remove scroll */
+    justify-items: center;
+  }
+
+  .filter {
+    margin-top: 0;
+    min-width: auto;
+  }
+
+  .filter i {
+    font-size: 16px;
+  }
+
+  .filter p {
+    font-size: 10px;
+  }
+}
